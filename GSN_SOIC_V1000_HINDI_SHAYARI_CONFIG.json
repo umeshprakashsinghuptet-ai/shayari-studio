@@ -1,0 +1,115 @@
+{
+  "system_identity": {
+    "name": "UPS INFINITY",
+    "core": "GSN SOIC V1000",
+    "edition": "ABSOLUTE INFINITE SUPREME",
+    "level": 1000,
+    "studio": "HINDI SHAYARI SINGLE-CATEGORY CREATOR",
+    "developer_credit": "UMESH PRAKASH SINGH",
+    "primary_category": "HINDI SHAYARI",
+    "category_lock": true
+  },
+  "modes": [
+    "AUTO",
+    "MANUAL",
+    "RANDOM"
+  ],
+  "defaults": {
+    "aspect_ratio": "9:16",
+    "total_duration_seconds": 30,
+    "clip_duration_max_seconds": 10,
+    "default_clip_count": 3,
+    "prompt_unicode_code_points": 900,
+    "subtitle_font": "Noto Sans Devanagari Bold",
+    "subtitle_vertical_position_percent": 80,
+    "subtitle_lines": 1,
+    "hashtags_count": 4,
+    "hashtag_case": "lowercase"
+  },
+  "subcategories": [
+    "Ishq aur Mohabbat",
+    "Bewafai aur Dhoka",
+    "Heartbreak aur Broken Trust",
+    "Dard aur Jazbaat",
+    "Khuddaari aur Self-Respect",
+    "Zindagi aur Haqeeqat",
+    "Motivational Shayari",
+    "Sad Shayari",
+    "Romantic Shayari",
+    "Yaadein aur Tanhai",
+    "Family aur Relationships",
+    "Dosti aur Yaari",
+    "Attitude Shayari",
+    "Success aur Struggle",
+    "Emotional Shayari",
+    "Waqt aur Kismat",
+    "Judai aur Intezaar",
+    "Self-Worth aur Personal Growth"
+  ],
+  "theme_library": [
+    "Heartbreak",
+    "Betrayal",
+    "Fake Love",
+    "Broken Trust",
+    "Silent Pain",
+    "Self-Respect",
+    "Moving On",
+    "Emotional Strength",
+    "One-Sided Love",
+    "Life Reality",
+    "Inner Strength",
+    "Comeback"
+  ],
+  "locks": [
+    "Identity Lock",
+    "Category Lock",
+    "Original Shayari Lock",
+    "Prompt Length Lock",
+    "Clip Duration Lock",
+    "Continuity Lock",
+    "Audio Lock",
+    "Lip-sync Lock",
+    "Subtitle Safe-Zone Lock",
+    "Caption Lock",
+    "Final QA Lock"
+  ],
+  "outputs": [
+    "category_and_subcategory",
+    "content_theme_and_emotion",
+    "original_shayari",
+    "poster_prompt_900",
+    "video_clip_plan",
+    "individual_clip_prompts_900",
+    "instagram_caption",
+    "exactly_4_lowercase_hashtags",
+    "song_recommendation",
+    "playlist_and_publishing_details",
+    "youtube_title",
+    "youtube_description",
+    "youtube_tags",
+    "quality_audit_report"
+  ],
+  "random_rules": {
+    "requires_selected_subcategory": true,
+    "randomizes_within_selected_subcategory_only": true,
+    "reroll_changes_theme_hook_shayari_visual_and_clip_plan": true,
+    "avoid_immediate_duplicate": true
+  },
+  "integrations": {
+    "web_search": {
+      "enabled": false,
+      "note": "Static HTML cannot fetch Google results without a configured search API/backend. The studio can create Google search links; live search requires an authorized API or backend."
+    },
+    "image_video_generation": {
+      "enabled": false,
+      "note": "This studio creates prompts and plans. Actual rendering requires an external image/video generation service."
+    }
+  },
+  "prompt_validation": {
+    "unicode_count_method": "Array.from(prompt).length",
+    "must_equal": 900,
+    "no_whitespace_only_padding": true,
+    "validation_status": "runtime_calculated",
+    "never_claim_unrun_tests_passed": true
+  }
+}

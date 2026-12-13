@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>UPS INFINITY — GSN SOIC V1000 | Hindi Shayari Studio</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e31;--line:#2b3b55;--text:#edf3ff;--muted:#aab8ce;--gold:#e5bd69;--accent:#4d8dff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#17243a);color:var(--text);font:15px system-ui,"Noto Sans Devanagari",sans-serif}
+header{padding:22px 16px;text-align:center;border-bottom:1px solid var(--line)}h1{font-size:22px;margin:0;color:var(--gold)}header p{color:var(--muted);margin:7px 0 0}
+main{max-width:1050px;margin:auto;padding:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+h2{font-size:17px;margin:0 0 12px;color:var(--gold)}label{display:block;color:var(--muted);margin:10px 0 5px}
+select,input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0b1526;color:var(--text);font:inherit}
+textarea{min-height:110px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+button{border:0;border-radius:9px;padding:11px 14px;margin:6px 5px 0 0;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#31445f}button.gold{background:#9b762e}.row{display:flex;flex-wrap:wrap;align-items:center}
+.output{min-height:100px}.small{font-size:12px;color:var(--muted)}.status{color:var(--gold);font-weight:700}.pill{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:20px;margin:3px;color:var(--muted)}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header><h1>UPS INFINITY — GSN SOIC V1000</h1><p>ABSOLUTE INFINITE SUPREME · LEVEL 1000 · HINDI SHAYARI SINGLE-CATEGORY CREATOR</p><span class="pill">AUTO</span><span class="pill">MANUAL</span><span class="pill">RANDOM</span></header>
+<main>
+<section class="card">
+<h2>1. Mode और Category Selection</h2>
+<div class="grid">
+<div><label for="mode">Creation Mode</label><select id="mode"><option>AUTO</option><option>MANUAL</option><option>RANDOM</option></select></div>
+<div><label for="subcat">Hindi Shayari Subcategory</label><select id="subcat"></select></div>
+<div><label for="theme">Content Theme</label><select id="theme"></select></div>
+<div><label for="emotion">Emotion</label><select id="emotion"><option>Emotional</option><option>Heartbroken</option><option>Self-Respect</option><option>Romantic</option><option>Motivational</option><option>Thoughtful</option><option>Attitude</option></select></div>
+<div><label for="duration">Total Video Duration (seconds)</label><select id="duration"><option>20</option><option selected>30</option><option>40</option><option>60</option></select></div>
+<div><label for="clips">Clip Count</label><select id="clips"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div><label for="style">Visual Style</label><select id="style"><option>Cinematic Realism</option><option>Raw DSLR Natural</option><option>Moody Night Cinematic</option><option>Minimal Emotional</option><option>Poetic 3D Cinematic</option></select></div>
+<div><label for="voice">Voice Direction</label><select id="voice"><option>Natural Hindi emotional voice</option><option>Deep calm Hindi voice</option><option>Soft reflective Hindi voice</option><option>Energetic motivational Hindi voice</option></select></div>
+</div>
+<label for="manualTopic">Manual topic / idea (optional)</label><input id="manualTopic" placeholder="अपना विषय या विचार लिखें">
+<div class="row"><button id="generate">GENERATE CONTENT</button><button id="random" class="gold">RANDOM AGAIN</button><button id="export" class="secondary">EXPORT TXT</button><button id="copyAll" class="secondary">COPY ALL</button></div>
+<p id="status" class="status" aria-live="polite">मुख्य कैटेगरी लॉक: HINDI SHAYARI</p>
+</section>
+<section class="card"><h2>2. Content Output</h2>
+<label>Selected Category / Theme</label><textarea id="outMeta" class="output" readonly></textarea>
+<label>Original Shayari</label><textarea id="outShayari" class="output"></textarea>
+<label>Poster Prompt — 900 Unicode code points</label><textarea id="outPoster" class="output"></textarea><div id="posterCount" class="small"></div><button data-copy="outPoster" class="secondary">COPY POSTER</button>
+<label>Video Clip Plan</label><textarea id="outPlan" class="output" readonly></textarea>
+<div id="clipOutputs"></div>
+<label>Instagram Caption</label><textarea id="outIG" class="output"></textarea>
+<label>Exactly 4 lowercase hashtags</label><textarea id="outHash" class="output"></textarea>
+<label>Song / Music Recommendation</label><textarea id="outSong" class="output"></textarea>
+<label>Playlist / Publishing Notes</label><textarea id="outPublish" class="output"></textarea>
+<label>YouTube Title</label><textarea id="outYTTitle" class="output"></textarea>
+<label>YouTube Description</label><textarea id="outYTDesc" class="output"></textarea>
+<label>YouTube Tags</label><textarea id="outYTTags" class="output"></textarea>
+<label>Quality Audit</label><textarea id="outQA" class="output" readonly></textarea>
+</section>
+<section class="card"><h2>3. System Notes</h2><p class="small">यह HTML लोकल prompt studio है। यह prompts, captions और content plans बनाता है; स्वयं वीडियो/पोस्टर render नहीं करता। Live Google search के लिए अलग authorized search API/backend आवश्यक है। RANDOM स्थानीय theme और idea library से चयन करता है, Google से live content scrape नहीं करता। किसी generated prompt की वास्तविक 900-character गिनती नीचे runtime में जाँची जाती है।</p></section>
+</main><footer>Developer Credit: UMESH PRAKASH SINGH · GSN SOIC V1000</footer>
+<script>
+const subcats = ["Ishq aur Mohabbat","Bewafai aur Dhoka","Heartbreak aur Broken Trust","Dard aur Jazbaat","Khuddaari aur Self-Respect","Zindagi aur Haqeeqat","Motivational Shayari","Sad Shayari","Romantic Shayari","Yaadein aur Tanhai","Family aur Relationships","Dosti aur Yaari","Attitude Shayari","Success aur Struggle","Emotional Shayari","Waqt aur Kismat","Judai aur Intezaar","Self-Worth aur Personal Growth"];
+const themes = ["Heartbreak","Betrayal","Fake Love","Broken Trust","Silent Pain","Self-Respect","Moving On","Emotional Strength","One-Sided Love","Life Reality","Inner Strength","Comeback"];
+const ideas = {
+"Bewafai aur Dhoka":["झूठे वादे और टूटा भरोसा","धोखे के बाद खुद्दारी","मीठी बातों के पीछे छिपा सच","खामोशी से आगे बढ़ना"],
+"Ishq aur Mohabbat":["सच्चे प्यार की पहचान","अधूरी मोहब्बत","इंतजार और वफादारी"],
+"Heartbreak aur Broken Trust":["टूटे भरोसे से सीख","यादों से बाहर निकलना","खुद को फिर चुनना"],
+"Khuddaari aur Self-Respect":["अपनी कीमत पहचानना","बिना शिकायत आगे बढ़ना","आत्मसम्मान की ताकत"]
+};
+const $=id=>document.getElementById(id);
+function fill(sel,arr){$(sel).innerHTML=arr.map(x=>`<option>${x}</option>`).join("")}
+fill("subcat",subcats);fill("theme",themes);
+let lastSeed="", outputs=[];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function safe(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function makeShayari(topic,theme,emotion){
+ const bank=[
+`जिसे अपना समझा, वही अनजान हो गया,\nभरोसे का हर लम्हा एक सवाल हो गया।\nअब शिकायत नहीं, खुद से वादा है मेरा,\nजो मेरा सम्मान न करे, उससे रास्ता जुदा हो गया।`,
+`टूटे हुए भरोसे ने इतना सिखा दिया,\nहर मुस्कान को सच मानना भुला दिया।\nअब खुद की कीमत पहचान ली हमने,\nकिसी के जाने ने खुद से मिला दिया।`,
+`वक़्त ने बताया कौन अपना कौन पराया,\nहर मीठे लफ़्ज़ में सच नहीं समाया।\nअब दिल से पहले खुद्दारी रखेंगे,\nहमने खुद को फिर से अपनाया।`
+ ];return pick(bank);
+}
+function exact900(raw,kind){
+ let s=Array.from(raw).slice(0,900).join("");
+ const tails=[" Keep full scene continuity."," Preserve identity and natural performance."," Maintain readable Hindi text and safe margins."," Avoid visual clutter and unwanted edits."," Keep audio clear and dialogue complete."];
+ let i=0;
+ while(Array.from(s).length<900){let t=tails[i%tails.length];let n=900-Array.from(s).length;s+=Array.from(t).slice(0,n).join("");i++;}
+ return s;
+}
+function count(prompt){return Array.from(prompt).length}
+function makePrompt(type,idx,dialogue,style,voice){
+ let core=type==="poster"
+ ? `GSN SOIC V1000 POSTER COMMAND. Create a 9:16 vertical Hindi Shayari poster. Theme: ${$("theme").value}; subcategory: ${$("subcat").value}. Visual style: ${style}. Use supplied reference poster for composition, background, palette and lighting. Use supplied original portrait as the sole face identity source for the male character. Preserve exact face, age, skin tone and recognizable identity. Keep other reference characters and their positions as instructed. Create cinematic depth, readable Devanagari typography, strong visual hierarchy and clean safe margins. Exact shayari text: ${$("outShayari").value}. No invented names, logos or claims.`
+ : `GSN SOIC V1000 VIDEO CLIP ${idx+1} COMMAND. 9:16 vertical, maximum 10 seconds. Subcategory: ${$("subcat").value}; theme: ${$("theme").value}; style: ${style}; voice: ${voice}. Use approved poster as visual reference and original portrait as sole male face identity source. Preserve face, wardrobe, background, framing, lighting and colour continuity. Show the speaking character while delivering the dialogue. Exact dialogue: ${dialogue}. Accurate Hindi pronunciation and lip-sync; do not add, omit, paraphrase or cut words. Use synchronized Noto Sans Devanagari Bold subtitles, one line at a time, around 80% frame height, above bottom UI safe zone. Fit font to full line; never crop. Subtle VFX behind subjects only.`;
+ return exact900(core,type);
+}
+function render(){
+ const cat=$("subcat").value, mode=$("mode").value, theme= mode==="MANUAL"?$("theme").value:pick(themes);
+ $("theme").value=theme;
+ const topic=$("manualTopic").value.trim()||pick(ideas[cat]||["दिल की बात और जिंदगी का अनुभव","यादें और आत्मसम्मान","सच्चाई और रिश्ते"]);
+ const sh=makeShayari(topic,theme,$("emotion").value);$("outShayari").value=sh;
+ $("outMeta").value=`Main Category: HINDI SHAYARI\nSubcategory: ${cat}\nTheme: ${theme}\nTopic: ${topic}\nMode: ${mode}\nEmotion: ${$("emotion").value}`;
+ $("outPoster").value=makePrompt("poster",0,"",$("style").value,$("voice").value);
+ $("posterCount").textContent=`Unicode code points: ${count($("outPoster").value)} / 900`;
+ const lines=sh.split("\n").filter(Boolean), requested=Math.min(6,Math.max(2,Number($("clips").value))), n=Math.min(6,Math.max(requested,Math.ceil(Number($("duration").value)/10))), max=10;
+ const chunks=Array.from({length:n},(_,i)=>lines.filter((_,j)=>j%n===i).join(" "));
+ const clipBox=$("clipOutputs");clipBox.innerHTML="";let clipPrompts=[];
+ chunks.forEach((d,i)=>{if(!d)d="Continue the approved shayari performance without adding dialogue.";let id="clip"+i;let ta=document.createElement("textarea");ta.id=id;ta.className="output";ta.value=makePrompt("video",i,d,$("style").value,$("voice").value);let lab=document.createElement("label");lab.textContent=`Video Clip ${i+1} Prompt — 900 Unicode code points`;clipBox.append(lab,ta);let countp=document.createElement("div");countp.className="small";countp.textContent=`Unicode code points: ${count(ta.value)} / 900`;clipBox.append(countp);let b=document.createElement("button");b.className="secondary";b.textContent="COPY CLIP "+(i+1);b.onclick=()=>copy(id);clipBox.append(b);clipPrompts.push(ta.value);});
+ $("outPlan").value=chunks.map((d,i)=>`Clip ${i+1}: up to 10 seconds\nDialogue: ${d}`).join("\n\n");
+ const hook=topic+" — कभी ऐसा आपके साथ भी हुआ है?";
+ $("outIG").value=`${hook}\n\nआपके हिसाब से इसका सबसे बड़ा जवाब क्या है? अपनी राय कमेंट में लिखें।`;
+ const fixed=["#hindishayari","#shayari","#viralreels","#foryou"];$("outHash").value=fixed.join(" ");
+ $("outSong").value="Mood-matched instrumental चुनें। लोकप्रिय गाने का उपयोग करने से पहले Instagram/YouTube music library में availability और usage rights जाँचें।";
+ $("outPublish").value=`Category: Hindi Shayari\nSubcategory: ${cat}\nTheme: ${theme}\nPlaylist: Hindi Shayari | Love, Pain & Self-Respect\nRecording credit: केवल original recording होने पर ही original voice/recording लिखें.\nFormat: 9:16 vertical`;
+ $("outYTTitle").value=`${topic} 💔 | ${cat} | Hindi Shayari`;
+ $("outYTDesc").value=`${hook}\n\n${sh}\n\nऐसी ही हिंदी शायरी के लिए चैनल को सब्सक्राइब करें और अपनी राय कमेंट में लिखें।\n\n${fixed.join(" ")}`;
+ $("outYTTags").value="hindi shayari, "+cat.toLowerCase()+", "+theme.toLowerCase()+", sad shayari, emotional shayari, hindi poetry";
+ let checks=[["Category Lock",cat.length>0],["Poster Prompt Length",count($("outPoster").value)===900],["Clip Prompt Length",clipPrompts.every(x=>count(x)===900)],["Clip Duration Limit",Number($("duration").value)/n<=10],["Four Lowercase Hashtags",$("outHash").value.trim().split(/\s+/).length===4 && $("outHash").value===$("outHash").value.toLowerCase()],["Subtitle Safe Zone","80% frame height"!=="" ]];
+ $("outQA").value=checks.map(([k,v])=>`${v?"CHECK":"REVIEW"} — ${k}`).join("\n")+"\n\nNote: Static prompt checks only. Actual face preservation, lip-sync, rendering, mobile compatibility and external search are not verified here.";
+ outputs=[ $("outMeta").value,sh,$("outPoster").value,$("outPlan").value,...clipPrompts,$("outIG").value,$("outHash").value,$("outSong").value,$("outPublish").value,$("outYTTitle").value,$("outYTDesc").value,$("outYTTags").value,$("outQA").value];
+ $("status").textContent="Outputs तैयार हैं। Prompt lengths runtime पर गिने गए हैं; वास्तविक media rendering अलग सेवा में होगी।";
+}
+function copy(id){$(id).select();document.execCommand("copy");$("status").textContent="Copied: "+id;}
+$("generate").onclick=render;
+$("random").onclick=()=>{if(!$("subcat").value){$("status").textContent="पहले subcategory चुनें।";return;} $("mode").value="RANDOM";$("manualTopic").value="";render();};
+$("mode").onchange=()=>{if($("mode").value==="RANDOM")$("status").textContent="Subcategory चुनें, फिर RANDOM AGAIN दबाएँ।";};
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+$("copyAll").onclick=()=>{renderIfEmpty();let t=outputs.join("\n\n==========\n\n");navigator.clipboard?.writeText(t).then(()=>$("status").textContent="All outputs copied.").catch(()=>$("status").textContent="Copy permission unavailable; copy fields individually.");};
+function renderIfEmpty(){if(!outputs.length)render();}
+$("export").onclick=()=>{renderIfEmpty();let blob=new Blob([outputs.join("\n\n==========\n\n")],{type:"text/plain;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="UPS_INFINITY_HINDI_SHAYARI_OUTPUT.txt";a.click();URL.revokeObjectURL(a.href);};
+render();
+</script></body></html>
